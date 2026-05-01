@@ -1,0 +1,66 @@
+:root {
+  /* Colors */
+  --bg: #F6F5F3;
+  --surface: #FFFFFF;
+  --muted: #A8B0B8;
+  --border: #E6E6E6;
+  --text: #0F172A;
+  --accent: #4A6FA5; /* azul elegante */
+  --accent-2: #8A6B3E; /* dourado suave */
+  --success: #2F7A5A;
+
+  /* Shadows */
+  --shadow-soft: 0 6px 18px rgba(16,24,40,0.06);
+  --shadow-soft-2: 0 3px 8px rgba(16,24,40,0.04);
+
+  /* Radii */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+
+  /* Typography scale */
+  --fs-h1: 28px;
+  --fs-h2: 22px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+}
+
+/* Dark mode alternative */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1724;
+    --surface: #0B1220;
+    --muted: #9FB0C8;
+    --border: rgba(255,255,255,0.03);
+    --text: #E6EEF8;
+  }
+}
+
+.soft-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft-2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+}
+
+.soft-input { border: 1px solid var(--border); padding: 0.5rem; border-radius: var(--radius-md); }
+
+.soft-modal { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-soft); padding: 20px; }
+
+/* Utility for subtle hover */
+.hover-lift { transition: transform .18s ease, box-shadow .18s ease; }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(16,24,40,0.08); }

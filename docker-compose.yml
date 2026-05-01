@@ -1,0 +1,56 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/aivideostudio
+      - NEXT_PUBLIC_API_URL=http://localhost:3000
+      - ELEVENLABS_KEY=
+      - D_ID_API_KEY=
+      - SUPABASE_URL=
+      - SUPABASE_KEY=
+    depends_on:
+      - mongo
+    volumes:
+      - ./:/usr/src/app
+      - ./public/uploads:/usr/src/app/public/uploads
+
+  mongo:
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/ai-video-studio
+      - JWT_SECRET=change_this_secret
+      - NEXT_PUBLIC_API_URL=http://localhost:3000
+      - OPENAI_KEY=${OPENAI_KEY}
+      - ELEVENLABS_KEY=${ELEVENLABS_KEY}
+      - D_ID_API_KEY=${D_ID_API_KEY}
+      - FFMPEG_PATH=/usr/bin/ffmpeg
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo_data: {}

@@ -1,0 +1,16 @@
+{
+  "appName": "AI Video Studio",
+  "dashboard": "Dashboard",
+  "createVideo": "Create Video",
+  "createAccount": "Sign Up",
+  "login": "Login",
+  "myProjects": "My Projects",
+  "generateVideo": "Generate Video",
+  "save": "Save",
+  "editWithAI": "Edit with AI",
+  "renderWithAvatar": "Render with Avatar",
+  "preferences": "Preferences / Styles",
+  "apply": "Apply",
+  "savePreferences": "Save preferences",
+  "language": "Language"
+}
